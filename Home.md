@@ -1,5 +1,5 @@
 ## Problem
-While writing tests for Spark code, engineers tend to write a lot of boilerplate code just to create a test spark dataframe with some test data. Not only are these test sets not readable, but they also do not adhere to the Property-based testing standards. BDD has been glorified in scala and scala check but even after using the [spark-testing-base library by Holden Karau](https://github.com/holdenk/spark-testing-base), things were kind of messy and the code was all over the place as it required its own share of boilerplate. We checked out some other libraries like [spark-fast-test - Mr. Powers](https://github.com/MrPowers/spark-fast-tests) but they also not seem to meet our criteria.
+While writing tests for Spark code, engineers tend to write a lot of boilerplate code just to create a test spark dataframe with some test data. Not only are these test sets not readable, but they also do not adhere to Property-based testing standards. 
 
 ## Solution
 We needed a utility that would have -
