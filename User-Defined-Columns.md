@@ -5,8 +5,8 @@ This can be under the `com.zeotap.utility.spark.example` package
 final val AGE = DataColumn("age", DInteger, AlwaysPresent, RandomDataGenerator.age(20, 12, 100))
 final val TIMESTAMP = DataColumn("timestamp", DLong, AlwaysPresent, RandomDataGenerator.timestamp(20))
 ```
-Feel free to create your own reusable columns by following the classes `UserDefinedColumns` and `ColumnConstants`
-
+Feel free to create your own reusable columns by following the classes `UserDefinedColumns` and `ColumnConstants`.
+This can serve as helper methods for many common attributes that are frequently reused in your organization
 
 ## 2. When the provided column type does not suffice your requirements and you want to create a new custom column type.
 
