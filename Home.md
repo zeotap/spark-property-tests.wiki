@@ -8,7 +8,7 @@ We needed a utility that would have -
 
 🥇 easily extensible
 
-🥇 out-of-box support for most common zeotap attributes
+🥇 easily build out-of-box support for most common attributes
 
 🥇 promote usage of Property-based tests
 
