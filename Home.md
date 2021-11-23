@@ -43,7 +43,7 @@ We will keep adding to this list to support more use cases going forward
 
 For one Spark Dataframe
 ```scala
- val sparkDataFrame = SparkDataframe(
+ val dfDef = SparkDataframe(
       adid(),
       dataColumn("country_preprocess", DString, AlwaysPresent, List("BRA", "CAN", "MEX", "COL", "USA", "ARG", null, " ", "", "null")),
       dataColumn("device_os", DString, AlwaysPresent, List("android", "ios", "null")).withJunk,
@@ -52,7 +52,7 @@ For one Spark Dataframe
       dataColumn("PersonIncome_preprocess", DInteger, AlwaysSkewed, List("3455", "5600", "4500"))
 )
 implicit val sc=spark
-val df = sparkDataFrame.getOne()
+val df = dfDef.getOne()
 df.get.show()
 
 +------------------------------------+------------------+---------+------+---+-----------------------+
@@ -90,12 +90,12 @@ For obtaining a generator in order to write property-based tests
 
 You can also get the full blown schema without the instantiated dataframe
 ```scala
- val sparkDataFrame = SparkDataframe(
+ val dfDef = SparkDataframe(
       zuid(),
       dataColumn("gender", DString, AlwaysPresent, List("male", "female")),
       dataColumn("age", DInteger, AlwaysPresent, List("24", "25")))
 
-println(sparkDataFrame.getSchema())
+println(dfDef.getSchema())
 // StructType(StructField(zuid,StringType,true), 
 // StructField(gender,StringType,true), 
 // StructField(age,IntegerType,true))
