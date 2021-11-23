@@ -1,4 +1,4 @@
-This can be under the `com.zeotap.utility.spark.example` package
+This can be found under the `com.zeotap.utility.spark.example` package
 
 ## 1. When you can create a reusable column just by using the existing `DataColumn`, `ArrayColumn` or `MapColumn`
 ```scala
