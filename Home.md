@@ -83,7 +83,7 @@ df.get.show()
 
 For obtaining a generator in order to write property-based tests
 ```scala
- forAll(dataColumns.getArbitraryGenerator(), configParams = minSize(1), minSuccessful(60)) {
+ forAll(dfDef.getArbitraryGenerator(), configParams = minSize(1), minSuccessful(60)) {
       df =>
            // Write your tests here
 ```
