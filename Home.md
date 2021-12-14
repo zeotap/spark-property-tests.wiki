@@ -66,6 +66,7 @@ But this library can be best used if you start using these objects while writing
  forAll(demographics.getArbitraryGenerator(), configParams = minSize(1), minSuccessful(60)) {
       df =>
            // Write your tests here
+ }
 ```
 
 You can also get the spark schema from the `demographics` definition
