@@ -1,5 +1,5 @@
 ## Problem
-While writing tests for Spark code, engineers tend to write a lot of boilerplate code just to create a test spark dataframe with some test data. Not only are these test sets not readable, but they also do not adhere to Property-based testing standards. 
+While writing tests for Spark code, we tend to write a lot of boilerplate code just to create a test spark dataframe with some test data. Not only are these test sets not readable, but they also do not adhere to Property-based testing standards. 
 
 ## Solution
 We needed a utility that would have 
