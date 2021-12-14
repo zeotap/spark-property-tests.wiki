@@ -2,48 +2,27 @@
 While writing tests for Spark code, engineers tend to write a lot of boilerplate code just to create a test spark dataframe with some test data. Not only are these test sets not readable, but they also do not adhere to Property-based testing standards. 
 
 ## Solution
-We needed a utility that would have -
+We needed a utility that would have 
 
 🥇 less boilerplate code
 
-🥇 easily extensible
+🥇 easily extensible interface for your custom use-cases
 
-🥇 easily build out-of-box support for most common attributes
+🥇 easily build out-of-box support for most common attributes in your data/project
 
 🥇 promote usage of Property-based tests
 
 This utility is based on the [spark-testing-base library by Holden Karau](https://github.com/holdenk/spark-testing-base)
 
 ## Usage
-### Datatypes
+If you simply want to get started, use one of the inbuilt column types like 
+* primitives - `stringColumn`,`intColumn`,`boolColumn`,`doubleColumn` & `longColumn`
+* complex - `mapColumn`, `arrayColumn`
+
+and wrap it in a `SparkDataframe` like this and call the method `getOne` which returns a randomly-generated dataframe
+
 ```scala
-final case object DString extends DataType
-
-final case object DInteger extends DataType
-
-final case object DBoolean extends DataType
-
-final case object DDouble extends DataType
-
-final case object DLong extends DataType
-```
-### `DataOption` - Data Generation Options
-```scala
-final case object AlwaysPresent extends DataOption
-
-final case object AlwaysUniform extends DataOption
-
-final case object AlwaysSkewed extends DataOption
-```
-1. Using `AlwaysPresent` one can expect any random distribution, which can be skewed or uniform. Think of it more like a default option to use
-2. Using `AlwaysUniform` one can expect an approximately uniform distribution
-3. Using `AlwaysSkewed` one can expect a distribution having 2 values with a frequency 6-10 times the others
-
-We will keep adding to this list to support more use cases going forward
-
-For one Spark Dataframe
-```scala
- val dfDef = SparkDataframe(
+ val demographics = SparkDataframe(
       adid(),
       dataColumn("country", DString, AlwaysPresent, List("BRA", "CAN", "MEX", "COL", "USA", "ARG", null, " ", "", "null")),
       stringColumn("device_os", List("android", "ios", "null")).withJunk,
@@ -52,7 +31,7 @@ For one Spark Dataframe
       intColumn("Person_Income", List("3455", "5600", "4500"))
 )
 implicit val sc=spark
-val df = dfDef.getOne()
+val df = demographics.getOne()
 df.get.show()
 
 +------------------------------------+------------------+---------+------+---+-----------------------+
@@ -81,14 +60,14 @@ df.get.show()
 +------------------------------------+------------------+---------+------+---+-----------------------+
 ```
 
-For obtaining a generator in order to write property-based tests
+But this library can be best used if you start using these objects while writing property-based tests and obtaining some arbitrary generators like this
 ```scala
- forAll(dfDef.getArbitraryGenerator(), configParams = minSize(1), minSuccessful(60)) {
+ forAll(demographics.getArbitraryGenerator(), configParams = minSize(1), minSuccessful(60)) {
       df =>
            // Write your tests here
 ```
 
-You can also get the full blown schema without the instantiated dataframe
+You can also get the spark schema from the `demographics` definition
 ```scala
  val dfDef = SparkDataframe(
       zuid(),
