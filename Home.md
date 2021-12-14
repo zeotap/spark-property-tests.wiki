@@ -25,6 +25,7 @@ and wrap it in a `SparkDataframe` like this and call the method `getOne` which r
  val demographics = SparkDataframe(
       // custom column - see the User Defined Columns Wiki
       adid(),
+      // base data type - see Supported Column Types Wiki
       dataColumn("country", DString, AlwaysPresent, List("BRA", "CAN", "MEX", "COL", "USA", "ARG", null, " ", "", "null")),
       stringColumn("device_os", List("android", "ios", "null")).withJunk,
       dataColumn("gender", DString, AlwaysUniform, List("Male", "Female", "Other", "", "null")),
