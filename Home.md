@@ -45,18 +45,18 @@ For one Spark Dataframe
 ```scala
  val dfDef = SparkDataframe(
       adid(),
-      dataColumn("country_preprocess", DString, AlwaysPresent, List("BRA", "CAN", "MEX", "COL", "USA", "ARG", null, " ", "", "null")),
-      dataColumn("device_os", DString, AlwaysPresent, List("android", "ios", "null")).withJunk,
+      dataColumn("country", DString, AlwaysPresent, List("BRA", "CAN", "MEX", "COL", "USA", "ARG", null, " ", "", "null")),
+      stringColumn("device_os", List("android", "ios", "null")).withJunk,
       dataColumn("gender", DString, AlwaysUniform, List("Male", "Female", "Other", "", "null")),
       age(),
-      dataColumn("PersonIncome_preprocess", DInteger, AlwaysSkewed, List("3455", "5600", "4500"))
+      intColumn("Person_Income", List("3455", "5600", "4500"))
 )
 implicit val sc=spark
 val df = dfDef.getOne()
 df.get.show()
 
 +------------------------------------+------------------+---------+------+---+-----------------------+
-|adid                                |country_preprocess|device_os|gender|age|PersonIncome_preprocess|
+|adid                                |country           |device_os|gender|age|Person_Income          |
 +------------------------------------+------------------+---------+------+---+-----------------------+
 |a4d38240-9df5-4651-93da-d098260678c8|                  |null     |Other |98 |3455                   |
 |3dc59790-3c97-458d-9a3f-4586c6aa9afb|MEX               |         |Male  |22 |5600                   |
