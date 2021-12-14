@@ -23,6 +23,7 @@ and wrap it in a `SparkDataframe` like this and call the method `getOne` which r
 
 ```scala
  val demographics = SparkDataframe(
+      // custom column - see the User Defined Columns Wiki
       adid(),
       dataColumn("country", DString, AlwaysPresent, List("BRA", "CAN", "MEX", "COL", "USA", "ARG", null, " ", "", "null")),
       stringColumn("device_os", List("android", "ios", "null")).withJunk,
