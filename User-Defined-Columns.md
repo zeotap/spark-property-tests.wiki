@@ -1,4 +1,9 @@
-This can be found under the `com.zeotap.utility.spark.example` package
+# DColumn
+This is the main interface to implement if you want a custom column of any type and which the library doesn't support. `MapColumn`, `ArrayColumn` and `DataColumn` - all implement the same interface
+
+# User Defined Column - Example
+
+This can be found under the `com.zeotap.utility.spark.example` package. Two cases can arise
 
 ## 1. When you can create a reusable column just by using the existing `DataColumn`, `ArrayColumn` or `MapColumn`
 ```scala
@@ -6,7 +11,7 @@ final val AGE = DataColumn("age", DInteger, AlwaysPresent, RandomDataGenerator.a
 final val TIMESTAMP = DataColumn("timestamp", DLong, AlwaysPresent, RandomDataGenerator.timestamp(20))
 ```
 Feel free to create your own reusable columns by following the classes `UserDefinedColumns` and `ColumnConstants`.
-This can serve as helper methods for many common attributes that are frequently reused in your organization
+This can serve as helper methods for many common attributes that are frequently reused in your data/project/organization
 
 ## 2. When the provided column type does not suffice your requirements and you want to create a new custom column type.
 
