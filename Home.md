@@ -71,13 +71,9 @@ But this library can be best used if you start using these objects while writing
 
 You can also get the spark schema from the `demographics` definition
 ```scala
- val dfDef = SparkDataframe(
-      zuid(),
-      dataColumn("gender", DString, AlwaysPresent, List("male", "female")),
-      dataColumn("age", DInteger, AlwaysPresent, List("24", "25")))
-
-println(dfDef.getSchema())
-// StructType(StructField(zuid,StringType,true), 
-// StructField(gender,StringType,true), 
-// StructField(age,IntegerType,true))
+println(demographics.getSchema())
+StructType(
+StructField(adid,StringType,true), StructField(country,StringType,true), 
+StructField(device_os,StringType,true), StructField(gender,StringType,true), 
+StructField(age,IntegerType,true), StructField(Person_Income,IntegerType,true))
 ```
