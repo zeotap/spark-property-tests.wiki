@@ -72,8 +72,10 @@ But this library can be best used if you start using these objects while writing
 You can also get the spark schema from the `demographics` definition
 ```scala
 println(demographics.getSchema())
+/*
 StructType(
 StructField(adid,StringType,true), StructField(country,StringType,true), 
 StructField(device_os,StringType,true), StructField(gender,StringType,true), 
 StructField(age,IntegerType,true), StructField(Person_Income,IntegerType,true))
+*/
 ```
