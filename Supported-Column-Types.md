@@ -30,10 +30,15 @@ final case object AlwaysSkewed extends DataOption
 We will keep adding to this list to support more use cases going forward
 
 # `ArrayColumn`
-An `ArrayColumn` can be thought of as an array of `DataColumn`. This means you can use existing/already-defined `DataColumns` to initialise the definition of an arrayColumn. 
+An `ArrayColumn` can be thought of as an array of `DataColumn`. This means you can use existing/already-defined `DataColumns` to initialize the definition of an arrayColumn. 
 ```scala 
 def arrayColumn(dataColumn: DataColumn, maxArraySize: Int = DefaultCollectionSize)
 ```
 use `maxArraySize` to change the size of the array generated in the dataframe. system default `DefaultCollectionSize` is 120. We have tested with arraysize 10000 in local IDE and it worked fine (but then again it depends on the memory allocated to your IDE)
 
 # `MapColumn`
+A `MapColumn` can be thought of as a map of KV pair where both K and V are `DataColumn`s. This means you can use existing/already-defined `DataColumns` to initialize the definition of a mapColumn. 
+```scala
+def mapColumn(name: String, key: DataColumn, value: DataColumn, maxMapSize: Int = DefaultCollectionSize)
+```
+* provide a name that will represent the name of the column in the dataframe
