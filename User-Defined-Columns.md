@@ -9,8 +9,9 @@ This can be found under the `com.zeotap.utility.spark.example` package. Two case
 ```scala
 final val AGE = dataColumn("age", DInteger, AlwaysPresent, RandomDataGenerator.age(20, 12, 100))
 final val TIMESTAMP = dataColumn("timestamp", DLong, AlwaysPresent, RandomDataGenerator.timestamp(20))
+
 ```
-Feel free to create your own reusable columns by following the classes `UserDefinedColumns` and `ColumnConstants`.
+Feel free to create your own reusable columns by following the examples provided in classes `UserDefinedColumns` and `ColumnConstants`.
 This can serve as helper methods for many common attributes that are frequently reused in your data/project/organization
 
 ## 2. When the provided column type does not suffice your requirements and you want to create a new custom column type.
