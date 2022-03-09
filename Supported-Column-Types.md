@@ -1,6 +1,9 @@
 # `DataColumn`
+`DataColumn` is equivalent to a primitive column. You can specify datatype, data-option - how to populate data and sample values as a list. The `Gen` class of scalacheck is used to generate combination of values in the dataframe columns.
 
-### Datatypes
+If you do not want to bother much with datatype and dataoptions use these `stringColumn`, `intColumn`, `boolColumn`, `doubleColumn` and `longColumn` which internally return a DataColumn with preset values
+
+### Datatypes Supported
 ```scala
 final case object DString extends DataType
 
@@ -27,5 +30,10 @@ final case object AlwaysSkewed extends DataOption
 We will keep adding to this list to support more use cases going forward
 
 # `ArrayColumn`
+An `ArrayColumn` can be thought of as an array of `DataColumn`. This means you can use existing/already-defined `DataColumns` to initialise the definition of an arrayColumn. 
+```scala 
+def arrayColumn(dataColumn: DataColumn, maxArraySize: Int = DefaultCollectionSize)
+```
+use `maxArraySize` to change the size of the array generated in the dataframe. system default `DefaultCollectionSize` is 120. We have tested with arraysize 10000 in local IDE and it worked fine (but then again it depends on the memory allocated to your IDE)
 
 # `MapColumn`
