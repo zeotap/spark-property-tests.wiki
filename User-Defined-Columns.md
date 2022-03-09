@@ -7,8 +7,8 @@ This can be found under the `com.zeotap.utility.spark.example` package. Two case
 
 ## 1. When you can create a reusable column just by using the existing `DataColumn`, `ArrayColumn` or `MapColumn`
 ```scala
-final val AGE = DataColumn("age", DInteger, AlwaysPresent, RandomDataGenerator.age(20, 12, 100))
-final val TIMESTAMP = DataColumn("timestamp", DLong, AlwaysPresent, RandomDataGenerator.timestamp(20))
+final val AGE = dataColumn("age", DInteger, AlwaysPresent, RandomDataGenerator.age(20, 12, 100))
+final val TIMESTAMP = dataColumn("timestamp", DLong, AlwaysPresent, RandomDataGenerator.timestamp(20))
 ```
 Feel free to create your own reusable columns by following the classes `UserDefinedColumns` and `ColumnConstants`.
 This can serve as helper methods for many common attributes that are frequently reused in your data/project/organization
