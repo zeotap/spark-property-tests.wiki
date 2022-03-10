@@ -62,6 +62,8 @@ df.get.show()
 +------------------------------------+------------------+---------+------+---+-----------------------+
 ```
 
+# Property-Based tests
+## Write using `forAll`
 But this library can be best used if you start using these objects while writing property-based tests and obtaining some arbitrary generators like this
 ```scala
  forAll(demographics.getArbitraryGenerator(), configParams = minSize(1), minSuccessful(60)) {
@@ -70,6 +72,7 @@ But this library can be best used if you start using these objects while writing
  }
 ```
 
+## Schema
 You can also get the spark schema from the `demographics` definition
 ```scala
 println(demographics.getSchema())
