@@ -1,6 +1,6 @@
 ## Helper Methods
 
-### Populate dataframe columns with `Null` and `Junk` easily
+### Populate dataframe columns with `Null` and `Junk` data easily
 ```scala
 age().withJunk
 zuid().withNull
