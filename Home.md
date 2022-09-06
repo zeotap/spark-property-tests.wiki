@@ -84,4 +84,4 @@ StructField(age,IntegerType,true), StructField(Person_Income,IntegerType,true))
 */
 ```
 ## Examples
-Please take a look at the `examples` directory. Users can arrange their often used columns in a similar fashion and host it in a common library to be used across organizations.
+Please take a look at the `examples` directory. Users can arrange their often-used columns in a similar fashion and host it in a common library to be used across organizations.
