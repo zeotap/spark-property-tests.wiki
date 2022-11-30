@@ -18,6 +18,7 @@ This utility is based on the [spark-testing-base library by Holden Karau](https:
 If you simply want to get started, use one of the inbuilt column types like 
 * primitives - `stringColumn`,`intColumn`,`boolColumn`,`doubleColumn` & `longColumn`
 * complex - `mapColumn`, `arrayColumn`
+* custom - supported, see [Wiki](https://github.com/zeotap/spark-property-tests/wiki/User-Defined-Columns#2-when-the-provided-column-type-does-not-suffice-your-requirements-and-you-want-to-create-a-new-custom-column-type)
 
 and wrap it in a `SparkDataframe` like this and call the method `getOne` which returns a randomly-generated dataframe
 
